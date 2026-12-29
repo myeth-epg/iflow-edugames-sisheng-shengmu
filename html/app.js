@@ -185,7 +185,7 @@
       const startSpeak = () => {
         const u = new SpeechSynthesisUtterance(text);
         u.lang = 'zh-CN';
-        u.rate = slowMode ? 0.65 : 0.8;
+        u.rate = slowMode ? 0.55 : 0.7;
         const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
         const zhVoice = voices.find(v => /^zh[-_]CN/i.test(v.lang))
           || voices.find(v => /^zh/i.test(v.lang));
@@ -244,7 +244,7 @@
         await new Promise((resolve) => {
           const src = audioCtx.createBufferSource();
           src.buffer = audioBuf;
-          src.playbackRate.value = slowMode ? 0.8 : 1.0;
+          src.playbackRate.value = slowMode ? 0.75 : 1.0;
           src.connect(audioCtx.destination);
           activeSource = src;
           src.onended = () => {
@@ -263,7 +263,7 @@
     // Fallback: HTMLAudioElement (used for file:// or if Web Audio fails)
     await new Promise(resolve => {
       player.src = `audio/${file}`;
-      player.playbackRate = slowMode ? 0.8 : 1.0;
+      player.playbackRate = slowMode ? 0.75 : 1.0;
       player.load();
       let settled = false;
       const done = () => {
