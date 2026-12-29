@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>汉语拼音 · 四声发音闯关</title>
+<style>
+:root{
+  --bg:#fbf8ef;--card:#fff;--ink:#19313a;--muted:#4d646d;
+  --teal:#143c40;--teal-2:#1d5952;--mint:#e6f4ee;--border:#dce3dc;
+  --t1:#0f766e;--t2:#b45309;--t3:#1d4ed8;--t4:#be123c;
+  font-family:KaiTi,STKaiti,"Noto Sans CJK SC",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink)}
+.grade-hub-nav{max-width:1040px;margin:0 auto;padding:12px 16px 0}
+.grade-hub-link{
+  display:inline-flex;align-items:center;min-height:42px;padding:6px 14px;
+  border:1px solid #477773;border-radius:12px;background:#effaf5;
+  color:#143c40;font-size:15px;font-weight:700;text-decoration:none
+}
+.grade-hub-link:hover{background:#dff3ea}
+header{
+  max-width:1040px;margin:12px auto 0;padding:24px 20px;
+  background:var(--teal);color:#fff;border-radius:20px
+}
+header h1{margin:0;font-size:clamp(26px,4.5vw,40px)}
+header p{margin:8px 0 0;color:#d9ece4;font-size:16px}
+main{max-width:1040px;margin:0 auto;padding:18px 16px 56px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tab{
+  cursor:pointer;border:1px solid var(--border);background:#fff;color:var(--ink);
+  padding:10px 16px;border-radius:999px;font-size:16px;font-weight:700;font-family:inherit
+}
+.tab.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+.toolbar{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  margin-bottom:16px;padding:12px 14px;background:#fff;border:1px solid var(--border);border-radius:14px
+}
+.toolbar-note{font-size:14px;color:var(--muted)}
+.btn-stop{
+  cursor:pointer;border:1px solid #cbd5e1;background:#f8fafc;color:var(--ink);
+  padding:7px 14px;border-radius:10px;font-size:14px;font-weight:700;font-family:inherit
+}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:14px}
+.card{
+  background:var(--card);border:1px solid var(--border);border-radius:18px;
+  padding:16px;box-shadow:0 2px 6px rgba(20,60,64,.04)
+}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.base-title{display:flex;align-items:baseline;gap:10px}
+.base-syllable{font-size:28px;font-weight:800;font-family:"Comic Sans MS",system-ui,sans-serif;color:var(--teal)}
+.base-hint{font-size:14px;color:var(--muted)}
+.play-all{
+  cursor:pointer;border:1px solid #7fb3a8;background:var(--mint);color:var(--teal);
+  padding:7px 12px;border-radius:10px;font-size:14px;font-weight:700;font-family:inherit
+}
+.play-all:hover{background:#d4ede2}
+.tones{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tone-btn{
+  cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:3px;padding:10px 6px;border-radius:14px;border:2px solid var(--border);
+  background:#fff;transition:transform .1s,border-color .15s,background .15s;
+  font-family:"Comic Sans MS",system-ui,sans-serif
+}
+.tone-btn:hover{transform:translateY(-1px);background:#f8fbf9}
+.tone-btn.playing{transform:scale(1.04);box-shadow:0 4px 12px rgba(20,60,64,.16)}
+.tone-btn[data-tone="1"]{border-color:#99f6e4}.tone-btn[data-tone="1"].playing{background:#ccfbf1;border-color:var(--t1)}
+.tone-btn[data-tone="2"]{border-color:#fde68a}.tone-btn[data-tone="2"].playing{background:#fef3c7;border-color:var(--t2)}
+.tone-btn[data-tone="3"]{border-color:#bfdbfe}.tone-btn[data-tone="3"].playing{background:#dbeafe;border-color:var(--t3)}
+.tone-btn[data-tone="4"]{border-color:#fecdd3}.tone-btn[data-tone="4"].playing{background:#ffe4e6;border-color:var(--t4)}
+.py{font-size:24px;font-weight:700;line-height:1.15}
+.t1-c{color:var(--t1)}.t2-c{color:var(--t2)}.t3-c{color:var(--t3)}.t4-c{color:var(--t4)}
+.tlabel{font-size:12px;color:var(--muted);font-family:system-ui,sans-serif}
+.quiz-box{
+  background:#fff;border:1px solid var(--border);border-radius:20px;padding:22px;max-width:640px;margin:0 auto
+}
+.quiz-stats{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px;font-weight:700}
+.quiz-prompt{text-align:center;margin:14px 0 20px}
+.quiz-base{font-size:48px;font-weight:800;font-family:"Comic Sans MS",system-ui,sans-serif;color:var(--teal);margin:8px 0}
+.quiz-listen{
+  cursor:pointer;border:none;background:var(--teal);color:#fff;padding:12px 24px;
+  border-radius:999px;font-size:17px;font-weight:700;font-family:inherit
+}
+.quiz-listen:hover{background:var(--teal-2)}
+.quiz-options{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+.quiz-opt{
+  cursor:pointer;padding:16px;border-radius:16px;border:2px solid var(--border);
+  background:#fff;font-size:26px;font-weight:700;font-family:"Comic Sans MS",system-ui,sans-serif
+}
+.quiz-opt:hover{border-color:var(--teal-2);background:#f5fbf7}
+.quiz-opt.correct{background:#dcfce7;border-color:#16a34a}
+.quiz-opt.wrong{background:#fee2e2;border-color:#dc2626}
+.quiz-feedback{text-align:center;min-height:28px;margin-top:14px;font-size:18px;font-weight:700}
+.quiz-scope{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+.quiz-scope button{
+  cursor:pointer;padding:6px 12px;border-radius:999px;border:1px solid var(--border);
+  background:#f8fafc;font-family:inherit;font-weight:700
+}
+.quiz-scope button.active{background:var(--mint);border-color:var(--teal);color:var(--teal)}
+@media(max-width:540px){
+  header{border-radius:0;margin-top:8px}
+  .tones{gap:6px}
+  .py{font-size:20px}
+}
+</style>
+</head>
+<body>
+<nav class="grade-hub-nav" aria-label="游戏导航">
+  <a class="grade-hub-link" href="index.html">← 返回四声与声母课程首页 (P6)</a>
+</nav>
+<header>
+  <h1>汉语拼音 · 四声发音闯关</h1>
+  <p>点击任意声调听纯正拼音发音（ā á ǎ à），支持四声连读与听音辨调闯关。</p>
+  <p style="margin-top:10px;display:inline-block;padding:5px 12px;border-radius:10px;background:rgba(255,255,255,.14);color:#fef3c7;font-size:13px">📌 备注：本模块为本地自制扩展练习，非原出版方网站内容（Custom local module — not from original publisher）</p>
+</header>
+<main>
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-tab="singles">单韵母 (a o e i u ü)</button>
+    <button class="tab" data-tab="compounds">复韵母与鼻韵母</button>
+    <button class="tab" data-tab="syllables">声母拼读 (ba ma da...)</button>
+    <button class="tab" data-tab="quiz">听音辨调闯关</button>
+  </div>
+
+  <div class="toolbar" id="toolbar">
+    <span class="toolbar-note">声调口诀：<strong>一声平 (ˉ)</strong> · <strong>二声扬 (ˊ)</strong> · <strong>三声拐弯 (ˇ)</strong> · <strong>四声降 (ˋ)</strong></span>
+    <button class="btn-stop" id="stopBtn" type="button">⏹ 停止播放</button>
+  </div>
+
+  <div id="content"></div>
+</main>
+
+<script>
+'use strict';
+
+const TONE_MARKS = {
+  a: ['ā', 'á', 'ǎ', 'à'],
+  o: ['ō', 'ó', 'ǒ', 'ò'],
+  e: ['ē', 'é', 'ě', 'è'],
+  i: ['ī', 'í', 'ǐ', 'ì'],
+  u: ['ū', 'ú', 'ǔ', 'ù'],
+  v: ['ǖ', 'ǘ', 'ǚ', 'ǜ'],
+  ü: ['ǖ', 'ǘ', 'ǚ', 'ǜ']
+};
+
+const TONE_INFO = [
+  { num: 1, name: '一声平 →', cls: 't1-c' },
+  { num: 2, name: '二声扬 ↗', cls: 't2-c' },
+  { num: 3, name: '三声拐 ↘↗', cls: 't3-c' },
+  { num: 4, name: '四声降 ↘', cls: 't4-c' }
+];
+
+// Format pinyin with proper tone mark placement (a/o/e > i/u/ü, iu->u, ui->i)
+function markTone(syllable, tone) {
+  const display = syllable.replace(/v/g, 'ü');
+  const idx = tone - 1;
+  const order = ['a', 'o', 'e'];
+  for (const v of order) {
+    if (display.includes(v)) return display.replace(v, TONE_MARKS[v][idx]);
+  }
+  if (display.includes('iu')) return display.replace('u', TONE_MARKS.u[idx]);
+  if (display.includes('ui')) return display.replace('i', TONE_MARKS.i[idx]);
+  for (const v of ['i', 'u', 'ü']) {
+    if (display.includes(v)) return display.replace(v, TONE_MARKS[v][idx]);
+  }
+  return display;
+}
+
+const GROUPS = {
+  singles: [
+    { key: 'a', label: 'a', hint: '张大嘴巴 a a a（如：啊）' },
+    { key: 'o', label: 'o', hint: '圆圆嘴巴 o o o（如：喔）' },
+    { key: 'e', label: 'e', hint: '扁扁嘴巴 e e e（如：鹅）' },
+    { key: 'i', label: 'i', hint: '牙齿对齐 i i i（如：衣）' },
+    { key: 'u', label: 'u', hint: '嘴巴突出 u u u（如：乌）' },
+    { key: 'v', label: 'ü', hint: '嘴吹小笛 ü ü ü（如：鱼）' }
+  ],
+  compounds: [
+    { key: 'ai', label: 'ai', hint: '复韵母' },
+    { key: 'ei', label: 'ei', hint: '复韵母' },
+    { key: 'ao', label: 'ao', hint: '复韵母' },
+    { key: 'ou', label: 'ou', hint: '复韵母' },
+    { key: 'er', label: 'er', hint: '特殊韵母' },
+    { key: 'an', label: 'an', hint: '前鼻韵母' },
+    { key: 'en', label: 'en', hint: '前鼻韵母' },
+    { key: 'ang', label: 'ang', hint: '后鼻韵母' },
+    { key: 'eng', label: 'eng', hint: '后鼻韵母' },
+    { key: 'ya', label: 'ya (ia)', hint: '齐齿呼' },
+    { key: 'ye', label: 'ye (ie)', hint: '齐齿呼' },
+    { key: 'wa', label: 'wa (ua)', hint: '合口呼' },
+    { key: 'yi', label: 'yi (i)', hint: '整体认读' },
+    { key: 'wu', label: 'wu (u)', hint: '整体认读' },
+    { key: 'yu', label: 'yu (ü)', hint: '整体认读' },
+    { key: 'yue', label: 'yue (üe)', hint: '整体认读' },
+    { key: 'ying', label: 'ying (ing)', hint: '整体认读' }
+  ],
+  syllables: [
+    { key: 'ba', label: 'ba', hint: '声母 b + a' },
+    { key: 'bo', label: 'bo', hint: '声母 b + o' },
+    { key: 'po', label: 'po', hint: '声母 p + o' },
+    { key: 'ma', label: 'ma', hint: '声母 m + a（妈麻马骂）' },
+    { key: 'mo', label: 'mo', hint: '声母 m + o' },
+    { key: 'fa', label: 'fa', hint: '声母 f + a' },
+    { key: 'da', label: 'da', hint: '声母 d + a' },
+    { key: 'tu', label: 'tu', hint: '声母 t + u' },
+    { key: 'na', label: 'na', hint: '声母 n + a' },
+    { key: 'la', label: 'la', hint: '声母 l + a' },
+    { key: 'ge', label: 'ge', hint: '声母 g + e' },
+    { key: 'ke', label: 'ke', hint: '声母 k + e' },
+    { key: 'he', label: 'he', hint: '声母 h + e' },
+    { key: 'ji', label: 'ji', hint: '声母 j + i' },
+    { key: 'qi', label: 'qi', hint: '声母 q + i' },
+    { key: 'xi', label: 'xi', hint: '声母 x + i' },
+    { key: 'zhi', label: 'zhi', hint: '翘舌整体认读' },
+    { key: 'chi', label: 'chi', hint: '翘舌整体认读' },
+    { key: 'shi', label: 'shi', hint: '翘舌整体认读' },
+    { key: 'ri', label: 'ri', hint: '翘舌整体认读' },
+    { key: 'zi', label: 'zi', hint: '平舌整体认读' },
+    { key: 'ci', label: 'ci', hint: '平舌整体认读' },
+    { key: 'si', label: 'si', hint: '平舌整体认读' }
+  ]
+};
+
+const player = new Audio();
+let seqToken = 0;
+let activeBtn = null;
+
+function clearPlaying() {
+  if (activeBtn) {
+    activeBtn.classList.remove('playing');
+    activeBtn = null;
+  }
+}
+
+function stopAll() {
+  seqToken++;
+  player.pause();
+  player.currentTime = 0;
+  clearPlaying();
+}
+
+function playSingle(key, tone, btnEl) {
+  stopAll();
+  return playClip(key, tone, btnEl);
+}
+
+function playClip(key, tone, btnEl) {
+  return new Promise((resolve) => {
+    clearPlaying();
+    if (btnEl) {
+      btnEl.classList.add('playing');
+      activeBtn = btnEl;
+    }
+    player.src = `audio/${key}${tone}.mp3`;
+    const done = () => {
+      if (btnEl && activeBtn === btnEl) clearPlaying();
+      resolve();
+    };
+    player.onended = done;
+    player.onerror = done;
+    player.play().catch(done);
+  });
+}
+
+async function playSequence(key, cardEl) {
+  stopAll();
+  const token = ++seqToken;
+  const btns = [...cardEl.querySelectorAll('.tone-btn')];
+  for (let i = 0; i < 4; i++) {
+    if (token !== seqToken) return;
+    await playClip(key, i + 1, btns[i]);
+    if (token !== seqToken) return;
+    await new Promise(r => setTimeout(r, 260));
+  }
+}
+
+const content = document.getElementById('content');
+const toolbar = document.getElementById('toolbar');
+document.getElementById('stopBtn').onclick = stopAll;
+
+function renderGrid(groupName) {
+  toolbar.style.display = 'flex';
+  const items = GROUPS[groupName];
+  const grid = document.createElement('div');
+  grid.className = 'grid';
+
+  for (const item of items) {
+    const card = document.createElement('section');
+    card.className = 'card';
+
+    const head = document.createElement('div');
+    head.className = 'card-head';
+    head.innerHTML = `<div class="base-title"><span class="base-syllable">${item.label}</span><span class="base-hint">${item.hint}</span></div>`;
+
+    const playAllBtn = document.createElement('button');
+    playAllBtn.type = 'button';
+    playAllBtn.className = 'play-all';
+    playAllBtn.textContent = '▶ 连读四声';
+    playAllBtn.onclick = () => playSequence(item.key, card);
+    head.appendChild(playAllBtn);
+
+    const tonesDiv = document.createElement('div');
+    tonesDiv.className = 'tones';
+
+    for (const info of TONE_INFO) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'tone-btn';
+      btn.dataset.tone = String(info.num);
+      btn.innerHTML = `<span class="py ${info.cls}">${markTone(item.key, info.num)}</span><span class="tlabel">${info.name}</span>`;
+      btn.onclick = () => playSingle(item.key, info.num, btn);
+      tonesDiv.appendChild(btn);
+    }
+
+    card.append(head, tonesDiv);
+    grid.appendChild(card);
+  }
+
+  content.replaceChildren(grid);
+}
+
+let quizScope = 'singles';
+let quizScore = 0;
+let quizTotal = 0;
+let currentQ = null;
+let quizLocked = false;
+
+function nextQuestion() {
+  quizLocked = false;
+  const pool = quizScope === 'all'
+    ? [...GROUPS.singles, ...GROUPS.compounds, ...GROUPS.syllables]
+    : GROUPS[quizScope];
+  const item = pool[Math.floor(Math.random() * pool.length)];
+  const tone = Math.floor(Math.random() * 4) + 1;
+  currentQ = { item, tone };
+  renderQuiz();
+  playSingle(item.key, tone, null);
+}
+
+function renderQuiz() {
+  toolbar.style.display = 'none';
+  if (!currentQ) { nextQuestion(); return; }
+
+  const box = document.createElement('div');
+  box.className = 'quiz-box';
+
+  const scopes = [
+    ['singles', '单韵母'],
+    ['compounds', '复韵母'],
+    ['syllables', '声母拼读'],
+    ['all', '全部混合']
+  ];
+  const scopeDiv = document.createElement('div');
+  scopeDiv.className = 'quiz-scope';
+  for (const [id, name] of scopes) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = name;
+    if (quizScope === id) b.classList.add('active');
+    b.onclick = () => { quizScope = id; nextQuestion(); };
+    scopeDiv.appendChild(b);
+  }
+
+  const stats = document.createElement('div');
+  stats.className = 'quiz-stats';
+  stats.innerHTML = `<span>🎧 听读音，选出正确的声调</span><span>得分：${quizScore} / ${quizTotal}</span>`;
+
+  const prompt = document.createElement('div');
+  prompt.className = 'quiz-prompt';
+  prompt.innerHTML = `<div class="quiz-base">${currentQ.item.label}</div>`;
+  const listenBtn = document.createElement('button');
+  listenBtn.type = 'button';
+  listenBtn.className = 'quiz-listen';
+  listenBtn.textContent = '🔊 再听一次';
+  listenBtn.onclick = () => playSingle(currentQ.item.key, currentQ.tone, null);
+  prompt.appendChild(listenBtn);
+
+  const opts = document.createElement('div');
+  opts.className = 'quiz-options';
+  const feedback = document.createElement('div');
+  feedback.className = 'quiz-feedback';
+
+  for (const info of TONE_INFO) {
+    const opt = document.createElement('button');
+    opt.type = 'button';
+    opt.className = 'quiz-opt';
+    opt.innerHTML = `<span class="${info.cls}">${markTone(currentQ.item.key, info.num)}</span> <small style="font-size:14px;color:#4d646d">${info.name}</small>`;
+    opt.onclick = () => {
+      if (quizLocked) return;
+      quizLocked = true;
+      quizTotal++;
+      if (info.num === currentQ.tone) {
+        quizScore++;
+        opt.classList.add('correct');
+        feedback.textContent = `✅ 答对了！${markTone(currentQ.item.key, currentQ.tone)}（${info.name}）`;
+        feedback.style.color = '#15803d';
+      } else {
+        opt.classList.add('wrong');
+        opts.children[currentQ.tone - 1].classList.add('correct');
+        const rightInfo = TONE_INFO[currentQ.tone - 1];
+        feedback.textContent = `❌ 正确答案是 ${markTone(currentQ.item.key, currentQ.tone)}（${rightInfo.name}）`;
+        feedback.style.color = '#b91c1c';
+      }
+      stats.lastElementChild.textContent = `得分：${quizScore} / ${quizTotal}`;
+      setTimeout(nextQuestion, 1300);
+    };
+    opts.appendChild(opt);
+  }
+
+  box.append(scopeDiv, stats, prompt, opts, feedback);
+  content.replaceChildren(box);
+}
+
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    stopAll();
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    const id = tab.dataset.tab;
+    if (id === 'quiz') {
+      currentQ = null;
+      renderQuiz();
+    } else {
+      renderGrid(id);
+    }
+  });
+});
+
+renderGrid('singles');
+</script>
+</body>
+</html>
