@@ -57,7 +57,23 @@
   rightNav.className = 'nav-group';
 
   let autoReadWords = false;
-  try { autoReadWords = localStorage.getItem('kosmos-auto-words') === '1'; } catch {}
+  let slowMode = false;
+  try {
+    autoReadWords = localStorage.getItem('kosmos-auto-words') === '1';
+    slowMode = localStorage.getItem('kosmos-slow-mode') === '1';
+  } catch {}
+
+  const slowBtn = document.createElement('button');
+  slowBtn.type = 'button';
+  slowBtn.className = 'btn' + (slowMode ? ' active-toggle' : '');
+  slowBtn.id = 'slowBtn';
+  slowBtn.textContent = slowMode ? '🐢 慢速: 开' : '🐢 慢速: 关';
+  slowBtn.addEventListener('click', () => {
+    slowMode = !slowMode;
+    slowBtn.classList.toggle('active-toggle', slowMode);
+    slowBtn.textContent = slowMode ? '🐢 慢速: 开' : '🐢 慢速: 关';
+    try { localStorage.setItem('kosmos-slow-mode', slowMode ? '1' : '0'); } catch {}
+  });
 
   const autoWordsBtn = document.createElement('button');
   autoWordsBtn.type = 'button';
@@ -83,7 +99,7 @@
   guideBtn.id = 'guideBtn';
   guideBtn.textContent = '🔲 显示热区';
 
-  rightNav.append(autoWordsBtn, playAllBtn, guideBtn);
+  rightNav.append(slowBtn, autoWordsBtn, playAllBtn, guideBtn);
   topbar.append(leftNav, rightNav);
 
   const stageWrap = document.createElement('div');
@@ -169,7 +185,7 @@
       const startSpeak = () => {
         const u = new SpeechSynthesisUtterance(text);
         u.lang = 'zh-CN';
-        u.rate = 0.85;
+        u.rate = slowMode ? 0.65 : 0.8;
         const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
         const zhVoice = voices.find(v => /^zh[-_]CN/i.test(v.lang))
           || voices.find(v => /^zh/i.test(v.lang));
@@ -228,6 +244,7 @@
         await new Promise((resolve) => {
           const src = audioCtx.createBufferSource();
           src.buffer = audioBuf;
+          src.playbackRate.value = slowMode ? 0.8 : 1.0;
           src.connect(audioCtx.destination);
           activeSource = src;
           src.onended = () => {
@@ -246,6 +263,7 @@
     // Fallback: HTMLAudioElement (used for file:// or if Web Audio fails)
     await new Promise(resolve => {
       player.src = `audio/${file}`;
+      player.playbackRate = slowMode ? 0.8 : 1.0;
       player.load();
       let settled = false;
       const done = () => {

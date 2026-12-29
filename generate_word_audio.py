@@ -53,7 +53,7 @@ async def main():
         async with sem:
             for attempt in range(3):
                 try:
-                    comm = edge_tts.Communicate(text, VOICE, rate='-10%')
+                    comm = edge_tts.Communicate(text, VOICE, rate='-25%')
                     await comm.save(dest)
                     ok += 1
                     return
