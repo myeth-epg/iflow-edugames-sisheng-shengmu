@@ -103,8 +103,52 @@
   wordBar.id = 'wordBar';
   wordBar.innerHTML = '<span class="word-bar-placeholder">👆 点击上方任意格子，这里会显示「读音」和「读词 1 / 读词 2」按钮</span>';
 
-  const player = new Audio();
+  // --- Reliable Tablet / Mobile / PC Audio Engine ---
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  let audioCtx = null;
+  const audioBufferCache = new Map();
+  let activeSource = null;
+
+  const player = document.createElement('audio');
+  player.setAttribute('playsinline', '');
+  player.setAttribute('webkit-playsinline', '');
+  player.preload = 'auto';
+  player.style.display = 'none';
+  document.body.appendChild(player);
+
+  function unlockAudio() {
+    if (AudioCtx) {
+      if (!audioCtx) audioCtx = new AudioCtx();
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      // Play silent 1-sample buffer to unlock iOS/iPadOS Web Audio
+      try {
+        const buf = audioCtx.createBuffer(1, 1, 22050);
+        const src = audioCtx.createBufferSource();
+        src.buffer = buf;
+        src.connect(audioCtx.destination);
+        src.start(0);
+      } catch {}
+    }
+  }
+  document.addEventListener('touchstart', unlockAudio, { once: true, passive: true });
+  document.addEventListener('pointerdown', unlockAudio, { once: true, passive: true });
+
+  // Preload speech voices for mobile/tablet
+  if (window.speechSynthesis && window.speechSynthesis.getVoices) {
+    window.speechSynthesis.getVoices();
+  }
+
   let seqToken = 0;
+
+  function stopCurrentAudio() {
+    if (activeSource) {
+      try { activeSource.stop(); } catch {}
+      activeSource = null;
+    }
+    try { player.pause(); } catch {}
+  }
 
   function clearActive() {
     stage.querySelectorAll('.hotspot').forEach(el => el.classList.remove('active'));
@@ -114,55 +158,122 @@
   function speakZh(text, el, btn) {
     return new Promise(resolve => {
       if (!window.speechSynthesis || !text) { resolve(); return; }
-      window.speechSynthesis.cancel();
       clearActive();
       if (el) el.classList.add('active');
       if (btn) btn.classList.add('playing');
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'zh-CN';
-      u.rate = 0.85;
+
+      const startSpeak = () => {
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'zh-CN';
+        u.rate = 0.85;
+        const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+        const zhVoice = voices.find(v => /^zh[-_]CN/i.test(v.lang))
+          || voices.find(v => /^zh/i.test(v.lang));
+        if (zhVoice) u.voice = zhVoice;
+
+        let settled = false;
+        const done = () => {
+          if (settled) return;
+          settled = true;
+          if (el) el.classList.remove('active');
+          if (btn) btn.classList.remove('playing');
+          resolve();
+        };
+        u.onend = done;
+        u.onerror = done;
+        setTimeout(done, Math.max(2200, text.length * 340));
+        window.speechSynthesis.speak(u);
+      };
+
+      if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+        window.speechSynthesis.cancel();
+        // Small delay prevents iOS/Android from cancelling the new utterance
+        setTimeout(startSpeak, 45);
+      } else {
+        startSpeak();
+      }
+    });
+  }
+
+  async function playMp3(file, el, fallbackSpeak, btn) {
+    stopCurrentAudio();
+    clearActive();
+    if (el) el.classList.add('active');
+    if (btn) btn.classList.add('playing');
+
+    const cleanup = () => {
+      if (el) el.classList.remove('active');
+      if (btn) btn.classList.remove('playing');
+    };
+
+    // Prefer Web Audio API over HTTP(S) for rock-solid iPadOS / Android playback
+    if (AudioCtx && location.protocol !== 'file:') {
+      try {
+        if (!audioCtx) audioCtx = new AudioCtx();
+        if (audioCtx.state === 'suspended') await audioCtx.resume();
+
+        let audioBuf = audioBufferCache.get(file);
+        if (!audioBuf) {
+          const resp = await fetch(`audio/${file}`);
+          if (!resp.ok) throw new Error('HTTP ' + resp.status);
+          const arr = await resp.arrayBuffer();
+          audioBuf = await audioCtx.decodeAudioData(arr);
+          audioBufferCache.set(file, audioBuf);
+        }
+
+        await new Promise((resolve) => {
+          const src = audioCtx.createBufferSource();
+          src.buffer = audioBuf;
+          src.connect(audioCtx.destination);
+          activeSource = src;
+          src.onended = () => {
+            if (activeSource === src) activeSource = null;
+            resolve();
+          };
+          src.start(0);
+        });
+        cleanup();
+        return;
+      } catch {
+        // Fall through to <audio> element
+      }
+    }
+
+    // Fallback: HTMLAudioElement (used for file:// or if Web Audio fails)
+    await new Promise(resolve => {
+      player.src = `audio/${file}`;
+      player.load();
       let settled = false;
       const done = () => {
         if (settled) return;
         settled = true;
-        if (el) el.classList.remove('active');
-        if (btn) btn.classList.remove('playing');
-        resolve();
-      };
-      u.onend = done;
-      u.onerror = done;
-      setTimeout(done, Math.max(2200, text.length * 320));
-      window.speechSynthesis.speak(u);
-    });
-  }
-
-  function playMp3(file, el, fallbackSpeak, btn) {
-    return new Promise(resolve => {
-      clearActive();
-      if (window.speechSynthesis) window.speechSynthesis.cancel();
-      if (el) el.classList.add('active');
-      if (btn) btn.classList.add('playing');
-      player.src = `audio/${file}`;
-      const done = () => {
-        if (el) el.classList.remove('active');
-        if (btn) btn.classList.remove('playing');
+        cleanup();
         resolve();
       };
       player.onended = done;
       player.onerror = () => {
+        if (settled) return;
+        settled = true;
         if (fallbackSpeak) {
           speakZh(fallbackSpeak, el, btn).then(resolve);
         } else {
-          done();
+          cleanup();
+          resolve();
         }
       };
-      player.play().catch(() => {
-        if (fallbackSpeak) {
-          speakZh(fallbackSpeak, el, btn).then(resolve);
-        } else {
-          done();
-        }
-      });
+      const p = player.play();
+      if (p && p.catch) {
+        p.catch(() => {
+          if (settled) return;
+          settled = true;
+          if (fallbackSpeak) {
+            speakZh(fallbackSpeak, el, btn).then(resolve);
+          } else {
+            cleanup();
+            resolve();
+          }
+        });
+      }
     });
   }
 
@@ -190,6 +301,7 @@
       pyBtn.className = 'wb-btn';
       pyBtn.textContent = `🔊 读音 (${hs.label || hs.mp3.replace('.mp3', '')})`;
       pyBtn.addEventListener('click', () => {
+        unlockAudio();
         seqToken++;
         playMp3(hs.mp3, el, words[0] || hs.title, pyBtn);
       });
@@ -202,6 +314,7 @@
       wBtn.className = 'wb-btn wb-word';
       wBtn.textContent = words.length > 1 ? `🔊 读词${idx + 1}：${w}` : `🔊 读词：${w}`;
       wBtn.addEventListener('click', () => {
+        unlockAudio();
         seqToken++;
         speakZh(w, el, wBtn);
       });
@@ -218,6 +331,8 @@
   for (const hs of (slide.hotspots || [])) {
     const el = document.createElement('div');
     el.className = 'hotspot';
+    el.setAttribute('role', 'button');
+    el.setAttribute('tabindex', '0');
     el.style.left = hs.l + '%';
     el.style.top = hs.t + '%';
     el.style.width = hs.w + '%';
@@ -225,7 +340,6 @@
     if (hs.round) el.style.borderRadius = '999px';
     if (hs.title) el.title = hs.title;
 
-    // Only show overlay pill on navigation links (href), keep audio cards 100% unobstructed
     if (hs.href) {
       const pill = document.createElement('span');
       pill.className = 'sub-pill';
@@ -233,7 +347,8 @@
       el.appendChild(pill);
     }
 
-    el.addEventListener('click', async () => {
+    const activate = async () => {
+      unlockAudio();
       const token = ++seqToken;
       if (hs.href) {
         if (hs.mp3) await playMp3(hs.mp3, el, hs.speak);
@@ -253,6 +368,14 @@
       } else if (words.length) {
         await speakZh(words.join('，'), el);
       }
+    };
+
+    el.addEventListener('click', activate);
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        activate();
+      }
     });
 
     stage.appendChild(el);
@@ -266,6 +389,7 @@
   }
 
   playAllBtn.addEventListener('click', async () => {
+    unlockAudio();
     const token = ++seqToken;
     for (const { hs, el } of playableItems) {
       if (token !== seqToken) return;
