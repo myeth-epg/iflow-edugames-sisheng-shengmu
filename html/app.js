@@ -156,6 +156,10 @@
   }
 
   function speakZh(text, el, btn) {
+    const wordMp3 = window.WORDS_AUDIO_MAP && window.WORDS_AUDIO_MAP[text];
+    if (wordMp3) {
+      return playMp3(wordMp3, el, null, btn);
+    }
     return new Promise(resolve => {
       if (!window.speechSynthesis || !text) { resolve(); return; }
       clearActive();
@@ -360,13 +364,20 @@
       if (hs.mp3) {
         await playMp3(hs.mp3, el, words[0] || hs.title);
         if (autoReadWords && words.length && token === seqToken) {
-          await new Promise(r => setTimeout(r, 180));
-          if (token === seqToken) {
-            await speakZh(words.join('，'), el);
+          for (const w of words) {
+            if (token !== seqToken) break;
+            await new Promise(r => setTimeout(r, 140));
+            if (token !== seqToken) break;
+            await speakZh(w, el);
           }
         }
       } else if (words.length) {
-        await speakZh(words.join('，'), el);
+        for (const w of words) {
+          if (token !== seqToken) break;
+          await speakZh(w, el);
+          if (token !== seqToken) break;
+          await new Promise(r => setTimeout(r, 120));
+        }
       }
     };
 
@@ -398,11 +409,20 @@
       if (hs.mp3) {
         await playMp3(hs.mp3, el, words[0] || hs.title);
         if (autoReadWords && words.length && token === seqToken) {
-          await new Promise(r => setTimeout(r, 150));
-          if (token === seqToken) await speakZh(words.join('，'), el);
+          for (const w of words) {
+            if (token !== seqToken) break;
+            await new Promise(r => setTimeout(r, 140));
+            if (token !== seqToken) break;
+            await speakZh(w, el);
+          }
         }
       } else if (words.length) {
-        await speakZh(words.join('，'), el);
+        for (const w of words) {
+          if (token !== seqToken) break;
+          await speakZh(w, el);
+          if (token !== seqToken) break;
+          await new Promise(r => setTimeout(r, 120));
+        }
       }
       if (token !== seqToken) return;
       await new Promise(r => setTimeout(r, 220));
