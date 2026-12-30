@@ -160,37 +160,37 @@
       title: '大家一起学拼音 · 小星星旋律',
       note: '🎵 点击任意拼音字母听标准声母/韵母呼读音（含注音符号对照），点「▶ 本页连读」按《小星星》节奏连读！',
       hotspots: [
-        // Row 1: b p m f d t n l (8 letters, left 25.5%..74.5%)
-        { l: 25.5, t: 26.0, w: 6.0, h: 11.5, label: 'b (ㄅ)', mp3: 'bo1.mp3', words: ['波'], title: 'b (ㄅ) · 呼读音 bo' },
-        { l: 31.6, t: 26.0, w: 6.0, h: 11.5, label: 'p (ㄆ)', mp3: 'po1.mp3', words: ['坡'], title: 'p (ㄆ) · 呼读音 po' },
-        { l: 37.7, t: 26.0, w: 6.0, h: 11.5, label: 'm (ㄇ)', mp3: 'mo1.mp3', words: ['摸'], title: 'm (ㄇ) · 呼读音 mo' },
-        { l: 43.8, t: 26.0, w: 6.0, h: 11.5, label: 'f (ㄈ)', mp3: 'fo1.mp3', words: ['佛'], title: 'f (ㄈ) · 呼读音 fo' },
-        { l: 49.9, t: 26.0, w: 6.0, h: 11.5, label: 'd (ㄉ)', mp3: 'de1.mp3', words: ['得'], title: 'd (ㄉ) · 呼读音 de' },
-        { l: 56.0, t: 26.0, w: 6.0, h: 11.5, label: 't (ㄊ)', mp3: 'te1.mp3', words: ['特'], title: 't (ㄊ) · 呼读音 te' },
-        { l: 62.1, t: 26.0, w: 6.0, h: 11.5, label: 'n (ㄋ)', mp3: 'ne1.mp3', words: ['呢'], title: 'n (ㄋ) · 呼读音 ne' },
-        { l: 68.2, t: 26.0, w: 6.0, h: 11.5, label: 'l (ㄌ)', mp3: 'le1.mp3', words: ['勒'], title: 'l (ㄌ) · 呼读音 le' },
-        // Row 2: g k h j q x (6 letters, left 31.5%..68.5%)
-        { l: 31.5, t: 41.5, w: 6.1, h: 11.5, label: 'g (ㄍ)', mp3: 'ge1.mp3', words: ['哥'], title: 'g (ㄍ) · 呼读音 ge' },
-        { l: 37.7, t: 41.5, w: 6.1, h: 11.5, label: 'k (ㄎ)', mp3: 'ke1.mp3', words: ['科'], title: 'k (ㄎ) · 呼读音 ke' },
-        { l: 43.9, t: 41.5, w: 6.1, h: 11.5, label: 'h (ㄏ)', mp3: 'he1.mp3', words: ['喝'], title: 'h (ㄏ) · 呼读音 he' },
-        { l: 50.1, t: 41.5, w: 6.1, h: 11.5, label: 'j (ㄐ)', mp3: 'ji1.mp3', words: ['鸡'], title: 'j (ㄐ) · 呼读音 ji' },
-        { l: 56.3, t: 41.5, w: 6.1, h: 11.5, label: 'q (ㄑ)', mp3: 'qi1.mp3', words: ['七'], title: 'q (ㄑ) · 呼读音 qi' },
-        { l: 62.5, t: 41.5, w: 6.1, h: 11.5, label: 'x (ㄒ)', mp3: 'xi1.mp3', words: ['西'], title: 'x (ㄒ) · 呼读音 xi' },
-        // Row 3: zh ch sh r z c s (7 letters, left 25.5%..74.5%)
-        { l: 25.5, t: 56.5, w: 6.9, h: 11.5, label: 'zh (ㄓ)', mp3: 'zhi1.mp3', words: ['知'], title: 'zh (ㄓ) · 呼读音 zhi' },
-        { l: 32.5, t: 56.5, w: 6.9, h: 11.5, label: 'ch (ㄔ)', mp3: 'chi1.mp3', words: ['吃'], title: 'ch (ㄔ) · 呼读音 chi' },
-        { l: 39.5, t: 56.5, w: 6.9, h: 11.5, label: 'sh (ㄕ)', mp3: 'shi1.mp3', words: ['狮'], title: 'sh (ㄕ) · 呼读音 shi' },
-        { l: 46.5, t: 56.5, w: 6.9, h: 11.5, label: 'r (ㄖ)', mp3: 'ri4.mp3', words: ['日'], title: 'r (ㄖ) · 呼读音 ri' },
-        { l: 53.5, t: 56.5, w: 6.9, h: 11.5, label: 'z (ㄗ)', mp3: 'zi1.mp3', words: ['资'], title: 'z (ㄗ) · 呼读音 zi' },
-        { l: 60.5, t: 56.5, w: 6.9, h: 11.5, label: 'c (ㄘ)', mp3: 'ci1.mp3', words: ['刺'], title: 'c (ㄘ) · 呼读音 ci' },
-        { l: 67.5, t: 56.5, w: 6.9, h: 11.5, label: 's (ㄙ)', mp3: 'si1.mp3', words: ['丝'], title: 's (ㄙ) · 呼读音 si' },
-        // Row 4: a o e i u ü (6 letters, left 31.5%..68.5%)
-        { l: 31.5, t: 71.5, w: 6.1, h: 11.5, label: 'a (ㄚ)', mp3: 'a1.mp3', words: ['啊'], title: 'a (ㄚ)' },
-        { l: 37.7, t: 71.5, w: 6.1, h: 11.5, label: 'o (ㄛ)', mp3: 'o1.mp3', words: ['喔'], title: 'o (ㄛ)' },
-        { l: 43.9, t: 71.5, w: 6.1, h: 11.5, label: 'e (ㄜ)', mp3: 'e1.mp3', words: ['鹅'], title: 'e (ㄜ)' },
-        { l: 50.1, t: 71.5, w: 6.1, h: 11.5, label: 'i (ㄧ)', mp3: 'i1.mp3', words: ['衣'], title: 'i (ㄧ)' },
-        { l: 56.3, t: 71.5, w: 6.1, h: 11.5, label: 'u (ㄨ)', mp3: 'u1.mp3', words: ['乌'], title: 'u (ㄨ)' },
-        { l: 62.5, t: 71.5, w: 6.1, h: 11.5, label: 'ü (ㄩ)', mp3: 'v1.mp3', words: ['鱼'], title: 'ü (ㄩ)' }
+        // Row 1: b p m f d t n l (yellow bar top 32.5%, h 11.5%)
+        { l: 26.2, t: 32.5, w: 5.8, h: 11.5, label: 'b (ㄅ)', mp3: 'bo1.mp3', words: ['波'], title: 'b (ㄅ) · 呼读音 bo' },
+        { l: 32.3, t: 32.5, w: 5.8, h: 11.5, label: 'p (ㄆ)', mp3: 'po1.mp3', words: ['坡'], title: 'p (ㄆ) · 呼读音 po' },
+        { l: 38.4, t: 32.5, w: 5.8, h: 11.5, label: 'm (ㄇ)', mp3: 'mo1.mp3', words: ['摸'], title: 'm (ㄇ) · 呼读音 mo' },
+        { l: 44.5, t: 32.5, w: 5.8, h: 11.5, label: 'f (ㄈ)', mp3: 'fo1.mp3', words: ['佛'], title: 'f (ㄈ) · 呼读音 fo' },
+        { l: 50.6, t: 32.5, w: 5.8, h: 11.5, label: 'd (ㄉ)', mp3: 'de1.mp3', words: ['得'], title: 'd (ㄉ) · 呼读音 de' },
+        { l: 56.7, t: 32.5, w: 5.8, h: 11.5, label: 't (ㄊ)', mp3: 'te1.mp3', words: ['特'], title: 't (ㄊ) · 呼读音 te' },
+        { l: 62.8, t: 32.5, w: 5.8, h: 11.5, label: 'n (ㄋ)', mp3: 'ne1.mp3', words: ['呢'], title: 'n (ㄋ) · 呼读音 ne' },
+        { l: 68.9, t: 32.5, w: 5.8, h: 11.5, label: 'l (ㄌ)', mp3: 'le1.mp3', words: ['勒'], title: 'l (ㄌ) · 呼读音 le' },
+        // Row 2: g k h j q x (pink bar top 48.0%, h 11.5%)
+        { l: 31.8, t: 48.0, w: 5.8, h: 11.5, label: 'g (ㄍ)', mp3: 'ge1.mp3', words: ['哥'], title: 'g (ㄍ) · 呼读音 ge' },
+        { l: 37.9, t: 48.0, w: 5.8, h: 11.5, label: 'k (ㄎ)', mp3: 'ke1.mp3', words: ['科'], title: 'k (ㄎ) · 呼读音 ke' },
+        { l: 44.0, t: 48.0, w: 5.8, h: 11.5, label: 'h (ㄏ)', mp3: 'he1.mp3', words: ['喝'], title: 'h (ㄏ) · 呼读音 he' },
+        { l: 50.1, t: 48.0, w: 5.8, h: 11.5, label: 'j (ㄐ)', mp3: 'ji1.mp3', words: ['鸡'], title: 'j (ㄐ) · 呼读音 ji' },
+        { l: 56.2, t: 48.0, w: 5.8, h: 11.5, label: 'q (ㄑ)', mp3: 'qi1.mp3', words: ['七'], title: 'q (ㄑ) · 呼读音 qi' },
+        { l: 62.3, t: 48.0, w: 5.8, h: 11.5, label: 'x (ㄒ)', mp3: 'xi1.mp3', words: ['西'], title: 'x (ㄒ) · 呼读音 xi' },
+        // Row 3: zh ch sh r z c s (green bar top 63.0%, h 11.5%)
+        { l: 25.8, t: 63.0, w: 7.2, h: 11.5, label: 'zh (ㄓ)', mp3: 'zhi1.mp3', words: ['知'], title: 'zh (ㄓ) · 呼读音 zhi' },
+        { l: 33.4, t: 63.0, w: 7.2, h: 11.5, label: 'ch (ㄔ)', mp3: 'chi1.mp3', words: ['吃'], title: 'ch (ㄔ) · 呼读音 chi' },
+        { l: 41.2, t: 63.0, w: 7.2, h: 11.5, label: 'sh (ㄕ)', mp3: 'shi1.mp3', words: ['狮'], title: 'sh (ㄕ) · 呼读音 shi' },
+        { l: 49.0, t: 63.0, w: 6.4, h: 11.5, label: 'r (ㄖ)', mp3: 'ri4.mp3', words: ['日'], title: 'r (ㄖ) · 呼读音 ri' },
+        { l: 55.8, t: 63.0, w: 6.0, h: 11.5, label: 'z (ㄗ)', mp3: 'zi1.mp3', words: ['资'], title: 'z (ㄗ) · 呼读音 zi' },
+        { l: 62.2, t: 63.0, w: 6.0, h: 11.5, label: 'c (ㄘ)', mp3: 'ci1.mp3', words: ['刺'], title: 'c (ㄘ) · 呼读音 ci' },
+        { l: 68.6, t: 63.0, w: 6.0, h: 11.5, label: 's (ㄙ)', mp3: 'si1.mp3', words: ['丝'], title: 's (ㄙ) · 呼读音 si' },
+        // Row 4: a o e i u ü (blue bar top 78.2%, h 11.5%)
+        { l: 31.8, t: 78.2, w: 5.8, h: 11.5, label: 'a (ㄚ)', mp3: 'a1.mp3', words: ['啊'], title: 'a (ㄚ)' },
+        { l: 37.9, t: 78.2, w: 5.8, h: 11.5, label: 'o (ㄛ)', mp3: 'o1.mp3', words: ['喔'], title: 'o (ㄛ)' },
+        { l: 44.0, t: 78.2, w: 5.8, h: 11.5, label: 'e (ㄜ)', mp3: 'e1.mp3', words: ['鹅'], title: 'e (ㄜ)' },
+        { l: 50.1, t: 78.2, w: 5.8, h: 11.5, label: 'i (ㄧ)', mp3: 'i1.mp3', words: ['衣'], title: 'i (ㄧ)' },
+        { l: 56.2, t: 78.2, w: 5.8, h: 11.5, label: 'u (ㄨ)', mp3: 'u1.mp3', words: ['乌'], title: 'u (ㄨ)' },
+        { l: 62.3, t: 78.2, w: 5.8, h: 11.5, label: 'ü (ㄩ)', mp3: 'v1.mp3', words: ['鱼'], title: 'ü (ㄩ)' }
       ]
     },
     15: {
