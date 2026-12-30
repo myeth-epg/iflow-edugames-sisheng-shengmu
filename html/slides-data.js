@@ -94,8 +94,8 @@
     for (let tone = 1; tone <= 4; tone++) {
       const label = markTone('ba', tone);
       hotspots.push({
-        l: +(40.5 + (tone - 1) * 12.8).toFixed(1),
-        t: 27.5, w: 11.8, h: 12.5,
+        l: +(50.8 + (tone - 1) * 10.7).toFixed(1),
+        t: 34.0, w: 10.2, h: 11.2,
         label,
         mp3: `ba${tone}.mp3`,
         words: baWords[tone - 1],
@@ -108,13 +108,13 @@
       { key: 'bu', words: [[], ['不'], ['捕'], ['布']] }
     ];
     staff.forEach((r, idx) => {
-      const t = +(44.5 + idx * 16.3).toFixed(1);
+      const t = +(52.5 + idx * 15.0).toFixed(1);
       for (let tone = 1; tone <= 4; tone++) {
         const words = r.words[tone - 1];
         const label = markTone(r.key, tone);
         hotspots.push({
-          l: +(24.5 + (tone - 1) * 17.2).toFixed(1),
-          t, w: 15.8, h: 13.5,
+          l: +(26.6 + (tone - 1) * 17.1).toFixed(1),
+          t, w: 15.2, h: 11.5,
           label,
           mp3: `${r.key}${tone}.mp3`,
           words,
